@@ -1,0 +1,40 @@
+server:
+  port: 8888
+spring:
+  mvc:
+    log-request-details: true  # Logs headers and query parameters
+  application:
+    name: configuration-service
+  cloud:
+    config:
+      server:
+        git:
+          uri: E:\works space\spring-Discovery-Toturial\configuration
+
+eureka:
+  instance:
+    hostname: localhost
+    prefer-ip-address: true
+    # Remove ip-address when using prefer-ip-address: true
+    # Spring will auto-detect the correct IP
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/  # Add your Eureka server URL
+
+
+logging:
+  level:
+    org.springframework.web: DEBUG
+    org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping: TRACE
+    org.springframework.web.servlet.DispatcherServlet: DEBUG
+    org.springframework.web.filter.CommonsRequestLoggingFilter: DEBUG  # If using CommonsRequestLoggingFilter
+
+
+
+
+
+
+
+
+
+
